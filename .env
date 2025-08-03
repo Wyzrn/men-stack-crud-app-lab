@@ -1,0 +1,1 @@
+MONGO_URI=mongodb+srv://bastianpethel360:gamongodb@cluster0.wyfvnqy.mongodb.net/blog-app?retryWrites=true&w=majority&appName=Cluster0

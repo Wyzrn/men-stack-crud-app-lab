@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f0f0f0;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    .blog-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .blog-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+    a {
+      color: #3498db;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      margin: 5px;
+      background: #3498db;
+      color: white;
+      border-radius: 3px;
+    }
+    .btn.delete {
+      background: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <div class="blog-list">
+    <a href="/blogs/new" class="btn">New Blog Post</a>
+    <% blogs.forEach(blog => { %>
+      <div class="blog-item">
+        <h2><a href="/blogs/<%= blog._id %>"><%= blog.title %></a></h2>
+        <p>By <%= blog.author || 'Anonymous' %> on <%= blog.date.toDateString() %></p>
+        <a href="/blogs/<%= blog._id %>/edit" class="btn">Edit</a>
+        <form action="/blogs/<%= blog._id %>/delete" method="POST" style="display:inline;">
+          <button type="submit" class="btn delete">Delete</button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>

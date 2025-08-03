@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f0f0f0;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    .blog-content {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+    a {
+      color: #3498db;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      margin: 5px;
+      background: #3498db;
+      color: white;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="blog-content">
+    <h1><%= blog.title %></h1>
+    <p>By <%= blog.author || 'Anonymous' %> on <%= blog.date.toDateString() %></p>
+    <p><%= blog.content %></p>
+    <a href="/blogs" class="btn">Back to Blogs</a>
+    <a href="/blogs/<%= blog._id %>/edit" class="btn">Edit</a>
+  </div>
+</body>
+</html>
